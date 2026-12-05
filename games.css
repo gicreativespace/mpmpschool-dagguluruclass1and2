@@ -1,0 +1,47 @@
+#ov .mini{width:36px;height:36px;border-radius:50%;border:2px solid #fff;object-fit:cover}
+#ov .btn{border:none;border-radius:14px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 3px 0 #0003}
+#ov .back{background:#fff;color:#1d8a58;margin-bottom:10px}
+#ov .spk{background:#ffd84d;border:none;border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer;flex:none}
+#ov{position:fixed;inset:0;background:linear-gradient(160deg,#fffbe6,#e6f7ff);display:none;z-index:30;overflow:auto}
+#ov .top{display:flex;align-items:center;gap:8px;padding:10px;background:#1d8a58;color:#fff;position:sticky;top:0;z-index:2}
+#ov .top h2{font-size:16px;margin:0;flex:1}
+#gb{max-width:640px;margin:auto;padding:14px;text-align:center}
+#ov .prompt{font-size:20px;font-weight:700;margin:6px 0 10px}
+#ov .big{font-size:84px;line-height:1.1;margin:6px 0}
+#ov .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:12px}
+#ov .opt{background:#fff;border:3px solid #cfd8ff;border-radius:18px;padding:14px 6px;font-size:28px;font-weight:800;cursor:pointer;font-family:inherit;color:#222}
+#ov .opt.ok{background:#b8f5c4;border-color:#2fae4f}
+#ov .opt.no{background:#ffc9c9;border-color:#e33}
+#ov .score{font-size:15px;margin:4px 0;color:#444}
+#ov .prog{height:10px;background:#eee;border-radius:9px;overflow:hidden;margin:6px 0}
+#ov .prog div{height:100%;background:linear-gradient(90deg,#2fae4f,#a6e22e);transition:.3s}
+#ov .objs{font-size:40px;line-height:1.25;letter-spacing:3px;word-break:break-all}
+#ov .flash{background:#fff;border-radius:24px;padding:20px;box-shadow:0 6px 18px #0002}
+#ov .flash .w{font-size:46px;font-weight:800;color:#d6336c}
+#ov .mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#ov .mc{aspect-ratio:1;background:#8a4bff;border-radius:14px;color:#fff;font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;font-family:inherit;padding:2px;word-break:break-word}
+#ov .mc.op{background:#fff;color:#333;border:3px solid #8a4bff}
+#ov .mc.dn{background:#b8f5c4;color:#333}
+#ov .baskets{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#ov .bk{background:#c9762b;color:#fff;border-radius:0 0 30px 30px;min-width:80px;padding:10px 8px 16px;font-size:26px;font-weight:800;cursor:pointer;border:none;font-family:inherit;box-shadow:0 4px 0 #8a4d16}
+#ov .bk small{display:block;font-size:20px;min-height:24px}
+#ov .slots{display:flex;gap:6px;justify-content:center;margin:10px 0;flex-wrap:wrap}
+#ov .slot{width:50px;height:58px;border:3px dashed #8a4bff;border-radius:12px;font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center;background:#fff}
+#ov .tiles{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#ov .tile{min-width:52px;height:58px;background:#ffd84d;border-radius:12px;font-size:28px;font-weight:800;border:none;cursor:pointer;box-shadow:0 4px 0 #c9a400;font-family:inherit;padding:0 6px}
+#ov canvas{background:#fff;border-radius:18px;touch-action:none;box-shadow:0 3px 10px #0002;max-width:100%}
+#ov .jars{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+#ov .jar{width:120px;min-height:150px;background:#e9f7ff;border:4px solid #67b7e8;border-radius:14px 14px 30px 30px;padding:8px;font-size:24px;cursor:pointer;display:flex;flex-wrap:wrap;align-content:flex-end;justify-content:center;position:relative}
+#ov .jar .n{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#1d8a58;color:#fff;border-radius:10px;padding:0 8px;font-size:16px;font-weight:700}
+#ov .jar.ok{border-color:#2fae4f;background:#dfffe5}
+#ov .jar.no{border-color:#e33;background:#ffe3e3}
+#ov .done{font-size:26px;font-weight:800;color:#2fae4f}
+#ov .floor{grid-template-columns:repeat(3,1fr)}
+#ov .floor .opt{border-radius:50%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#fff7cf}
+#ov .nl{display:flex;overflow-x:auto;gap:2px;padding:8px 0;margin:6px 0}
+#ov .nl span{min-width:34px;padding:6px 0;background:#fff;border-bottom:4px solid #1d8a58;font-weight:700;font-size:15px}
+#ov .nl span.hi{background:#ffd84d}
+#ov .nl span.q{background:#ffc9c9}
+#ov .cbox{display:inline-block;width:80px;height:80px;border-radius:16px;border:3px solid #333;vertical-align:middle}
+#ov .vsum{font-family:monospace;font-size:44px;font-weight:800;line-height:1.15;display:inline-block;text-align:right;border-bottom:4px solid #333;padding:0 10px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.gbtn{border:0;border-radius:16px;padding:10px;font:inherit;color:#fff;background:linear-gradient(135deg,#2bb673,#0f8f5c);box-shadow:0 4px 0 #0b6e47;text-align:left;font-size:14px;line-height:1.35;cursor:pointer}.gbtn .e{font-size:26px;display:block}

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4fc98b">
+<link rel="stylesheet" href="games.css">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<title>GI Education – Learn · Inspire · Motivate</title>
+<style>
+:root{--g:#4fc98b;--gd:#1d8a58;--m:#e8f8ef;--y:#ffd23f;--t:#26323a;--w:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Nunito","Noto Sans Telugu","Mandali",system-ui,sans-serif;color:var(--t);background:linear-gradient(180deg,#fff 0,var(--m) 100%) fixed;padding-bottom:76px;line-height:1.45}
+a{color:inherit;text-decoration:none}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--w);box-shadow:0 2px 12px #1d8a5822;position:sticky;top:0;z-index:5}
+header img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:top}
+header h1{margin:0;font-size:18px;line-height:1.1;flex:1}header small{display:block;font-size:11px;font-weight:600;color:var(--gd)}
+.pill{background:var(--y);border-radius:20px;padding:4px 10px;font-weight:800;font-size:14px}
+#off{display:none;background:var(--t);color:#fff;font-size:12px;padding:3px 8px;border-radius:10px}
+main{max-width:760px;margin:auto;padding:14px}
+.hero{text-align:center}
+.chars{display:flex;justify-content:center;align-items:flex-end;gap:6px}
+.chars img{height:230px;width:auto;cursor:pointer;animation:bob 3.2s ease-in-out infinite}.chars img+img{height:200px;animation-delay:.6s}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.chars img{animation:none}}
+.bubble{background:var(--w);border:3px solid var(--g);border-radius:22px;padding:12px 14px;margin:10px 0 14px;font-weight:700;position:relative}
+.btn,.btn2{border:0;border-radius:16px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer;background:var(--g);color:var(--t);box-shadow:0 4px 0 var(--gd);display:inline-block}
+.btn2{background:var(--w);box-shadow:0 4px 0 #cfe;border:2px solid var(--g)}
+.btn.xl{font-size:20px;padding:14px 34px}.btn:active,.btn2:active{transform:translateY(3px);box-shadow:none}
+.sp{border:0;background:var(--y);border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{display:block;background:var(--w);border-radius:20px;padding:14px;box-shadow:0 6px 18px #1d8a5818;margin:10px 0}
+.grid2 .card{margin:0}.card small{display:block;color:var(--gd);font-weight:700}.card b{font-size:20px;display:block}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:6px}.top b{flex:1;font-size:20px}.top a{font-size:22px}
+.az{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px}
+.az a,.dg a{background:var(--w);border-radius:16px;text-align:center;padding:10px 0;font-weight:800;font-size:26px;box-shadow:0 3px 0 #cfe;position:relative}
+.az a.ok,.dg a.ok{background:var(--m);outline:3px solid var(--g)}.az a.ok:after,.dg a.ok:after{content:"⭐";font-size:12px;position:absolute;top:2px;right:4px}
+.dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px}.dg a{font-size:16px;padding:8px 2px}.dg a span{display:block;font-size:22px}
+.dg a.now{background:var(--y)}
+.tabs{display:flex;gap:8px;margin:10px 0}.tabs a{text-align:center;flex:1;border:0;border-radius:14px;padding:10px 4px;font:inherit;font-weight:800;background:var(--w);cursor:pointer}.tabs .on{background:var(--g)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:#fff6cc;border:2px solid var(--y);border-radius:14px;padding:6px 12px;font-size:18px;font-weight:800;cursor:pointer;font-family:inherit}
+.card h4{margin:0 0 6px;color:var(--gd)}.card p{margin:6px 0;border-radius:12px;padding:8px 10px;font-size:15px}
+.l0{background:#e3f6ff}.l1{background:#e8fbe8}.l2{background:#f3e9ff}
+.card img,.pg{width:100%;border-radius:14px;margin:6px 0;background:#fff;min-height:120px}
+.bigl{font-size:90px;font-weight:900;text-align:center;line-height:1.1;color:var(--gd)}
+.cv{position:relative;width:min(100%,340px);aspect-ratio:1;margin:8px auto;background:#fff;border-radius:22px;box-shadow:0 6px 18px #1d8a5822;overflow:hidden}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.bar{height:12px;background:#dcefe5;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--g);transition:width .3s}
+#msg{text-align:center;font-weight:700;min-height:24px}.row{display:flex;gap:12px;justify-content:center}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.opts button{font:inherit;font-size:34px;font-weight:900;border:3px solid #cfe;border-radius:18px;background:#fff;padding:14px 0;cursor:pointer}
+.opts .ok{background:#b8f5c4;border-color:var(--g)}.opts .no{background:#ffd0d0;border-color:#e55}
+.q{text-align:center;font-size:20px;font-weight:800}.q em{display:block;font-size:80px;font-style:normal}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#fff;box-shadow:0 -3px 14px #1d8a5822;padding-bottom:env(safe-area-inset-bottom)}
+nav a{flex:1;text-align:center;padding:8px 2px;font-size:11px;font-weight:700}nav a span{display:block;font-size:22px}nav a.on{background:var(--m);color:var(--gd)}
+.srch{width:100%;padding:10px;border-radius:14px;border:2px solid #cfe;font:inherit;font-size:16px;margin:6px 0}.wk{margin:14px 0 6px;color:var(--gd)}
+:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><img src="assets/images/suri-face.png" alt="" onerror="this.style.display='none'"><h1>GI Education<small>Learn · Inspire · Motivate</small></h1><span id="off">Offline</span><button class="sp" id="mu" aria-label="Sound on or off">🔊</button><span class="pill" id="st">⭐ 0</span></header>
+<main id="app"></main>
+<div id="ov"><div class="top"><button class="btn back" onclick="closeG()" style="margin:0">⬅</button><img class="mini" src="assets/images/suri-face.png" alt=""><h2 id="gt"></h2><button class="spk" onclick="repeatSay()" aria-label="Repeat">🔊</button></div><div id="gb"></div></div>
+<nav id="nav"><a href="#home" data-k="home"><span>🏠</span>హోమ్</a><a href="#letters" data-k="letters"><span>🔤</span>English</a><a href="#days" data-k="days"><span>📅</span>75 రోజులు</a><a href="#daily" data-k="daily"><span>✏️</span>Daily</a><a href="#rewards" data-k="rewards"><span>⭐</span>బహుమతులు</a></nav>
+<script src="days.js"></script>
+<script src="games.js"></script>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const AL=[['A','Apple','🍎'],['B','Ball','⚽'],['C','Cat','🐱'],['D','Dog','🐶'],['E','Elephant','🐘'],['F','Fish','🐟'],['G','Goat','🐐'],['H','Hat','🎩'],['I','Ice cream','🍦'],['J','Jug','🏺'],['K','Kite','🪁'],['L','Lion','🦁'],['M','Mango','🥭'],['N','Nest','🐦'],['O','Orange','🍊'],['P','Parrot','🦜'],['Q','Queen','👸'],['R','Rabbit','🐰'],['S','Sun','☀️'],['T','Tiger','🐯'],['U','Umbrella','☂️'],['V','Van','🚐'],['W','Watch','⌚'],['X','Xylophone','🎶'],['Y','Yak','🐃'],['Z','Zebra','🦓']];
+/* ---- saved progress ---- */
+let S={};try{S=JSON.parse(localStorage.getItem('gi.v1'))||{}}catch(e){}
+S=Object.assign({stars:0,letters:{},days:{},daily:{},streak:0,last:'',mute:0},S);
+const save=()=>{try{localStorage.setItem('gi.v1',JSON.stringify(S))}catch(e){}hud()};
+const p2=n=>String(n).padStart(2,'0');
+const dk=(d=new Date())=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+function touch(){const t=dk();if(S.last===t)return;const y=new Date();y.setDate(y.getDate()-1);S.streak=S.last===dk(y)?S.streak+1:1;S.last=t}
+const hud=()=>{$('#st').textContent='⭐ '+S.stars;$('#mu').textContent=S.mute?'🔇':'🔊';window.GI_MUTE=S.mute};
+/* ---- voice ---- */
+$('#mu').onclick=()=>{S.mute=S.mute?0:1;if(S.mute&&SS)SS.cancel();save()};
+const spk=(el,t,l)=>el&&(el.onclick=()=>say(t,l));
+/* ---- today's day from the date ---- */
+const dn=s=>{const[a,b,c]=s.split('-');return +c*1e4+ +b*100+ +a};
+const tdn=()=>{const d=new Date();return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()};
+const today=()=>{const i=DAYS.findIndex(x=>dn(x.date)>=tdn());return i<0?DAYS.length-1:i};
+/* ---- screens ---- */
+function home(){const t=DAYS[today()],lc=Object.keys(S.letters).length,dc=Object.keys(S.days).length,hi='హాయ్! నా పేరు సూరి… మీ ఫ్రెండ్‌ని నేనే! మరి, ఈరోజు ఏ అక్షరం నేర్చుకుందాం?';
+app.innerHTML=`<section class="hero"><div class="chars"><img id="su" src="assets/images/suri.png" alt="Suri"><img id="gi" src="assets/images/giri.png" alt="Giri"></div><div class="bubble">${hi} <button class="sp" id="hi" aria-label="Listen">🔊</button></div><a class="btn xl" href="#day/${t.d}">Start Learning</a></section>
+<div class="grid2"><a class="card" href="#day/${t.d}"><small>ఈరోజు · ${t.date}</small><b>Day ${t.d} ${t.em}</b>${t.en.note}</a>
+<a class="card" href="#letters"><small>English Garden</small><b>${lc}/26 letters</b>Trace A to Z</a>
+<a class="card" href="#rewards"><small>Progress</small><b>${dc}/75 days</b>🔥 ${S.streak} day streak</a></div>`;
+spk($('#hi'),hi);spk($('#su'),hi);spk($('#gi'),'Hello! I am Giri. Let us learn together!','en-IN')}
+function letters(){app.innerHTML=`<div class="top"><b>English Garden 🌳</b></div><div class="az">${AL.map(a=>`<a href="#letter/${a[0]}" class="${S.letters[a[0]]?'ok':''}">${a[0]}</a>`).join('')}</div>`}
+const FNT='bold 280px "Arial Rounded MT Bold",Arial,Helvetica,sans-serif',W=340;
+function glyph(k,L,m){k.font=FNT;k.textAlign='center';k.textBaseline='alphabetic';const b=k.measureText(L),y=W/2+(b.actualBoundingBoxAscent-b.actualBoundingBoxDescent)/2;m==='s'?k.strokeText(L,W/2,y):k.fillText(L,W/2,y)}
+function letter(L){L=(L||'A').toUpperCase();const i=AL.findIndex(a=>a[0]===L);if(i<0)return home();const[,w,e]=AL[i];
+app.innerHTML=`<div class="top"><a href="#letters" aria-label="Back">⬅</a><b>Letter ${L}</b><button class="sp" id="rp" aria-label="Replay">🔊</button></div><div class="card"><div class="bigl">${L}${L.toLowerCase()}</div><div style="text-align:center;font-size:20px;font-weight:800">${e} ${L} is for ${w}</div></div>
+<div class="cv"><canvas id="g" width="${W}" height="${W}"></canvas><canvas id="u" width="${W}" height="${W}"></canvas></div><div class="bar"><i id="pb"></i></div><p id="msg">Trace the letter with your finger or mouse</p><div class="row"><button class="btn2" id="cl">Clear</button><button class="btn" id="ck">Check ✓</button></div>`;
+const g=$('#g').getContext('2d');g.fillStyle='#e4efe9';glyph(g,L,'f');g.strokeStyle='#4fc98b';g.lineWidth=3;g.setLineDash([2,9]);g.lineCap='round';glyph(g,L,'s');
+const u=$('#u'),x=u.getContext('2d');let st=[],cur=null,fin=0;x.lineCap=x.lineJoin='round';
+const say2=()=>say(L+'. '+L+' for '+w+'.','en-IN');spk($('#rp'),L+'. '+L+' for '+w+'.','en-IN');say2();
+const pt=ev=>{const r=u.getBoundingClientRect();return[(ev.clientX-r.left)*W/r.width,(ev.clientY-r.top)*W/r.height]};
+const seg=(k,a,b,lw)=>{k.lineWidth=lw;k.beginPath();k.moveTo(a[0],a[1]);k.lineTo(b[0]+.01,b[1]);k.stroke()};
+u.onpointerdown=ev=>{ev.preventDefault();u.setPointerCapture(ev.pointerId);cur=[pt(ev)];st.push(cur);x.strokeStyle='#1d8a58';seg(x,cur[0],cur[0],20)};
+u.onpointermove=ev=>{if(!cur)return;const p=pt(ev);seg(x,cur[cur.length-1],p,20);cur.push(p)};
+u.onpointerup=u.onpointercancel=()=>{if(!cur)return;cur=null;check(false)};
+function score(){const mk=f=>{const c=document.createElement('canvas');c.width=c.height=W;const k=c.getContext('2d');k.fillStyle=k.strokeStyle='#000';k.lineCap=k.lineJoin='round';f(k);return k.getImageData(0,0,W,W).data};
+const tr=(k,lw)=>st.forEach(s=>{for(let j=0;j<s.length;j++)seg(k,s[Math.max(0,j-1)],s[j],lw)});
+const core=mk(k=>glyph(k,L,'f')),tol=mk(k=>{k.lineWidth=44;glyph(k,L,'f');glyph(k,L,'s')}),wide=mk(k=>tr(k,46)),thin=mk(k=>tr(k,20));
+let c=0,cc=0,t=0,tt=0;for(let j=3;j<core.length;j+=12){if(core[j]>100){c++;if(wide[j]>100)cc++}if(thin[j]>100){t++;if(tol[j]>100)tt++}}
+return{cover:c?cc/c:0,prec:t?tt/t:0,ink:t}}
+function check(btn){if(fin||!st.length)return btn&&($('#msg').textContent='Trace the letter first');const r=score(),ok=r.cover>=.68&&r.prec>=.8&&r.ink>150;$('#pb').style.width=Math.min(100,Math.round(r.cover/.68*100))+'%';
+if(ok){fin=1;if(!S.letters[L]){S.letters[L]=1;S.stars++}touch();save();$('#msg').textContent='శభాష్! Very good! ⭐';say('Very good! '+L+' for '+w);setTimeout(()=>{if(location.hash==='#letter/'+L)location.hash=i<25?'letter/'+AL[i+1][0]:'letters'},2200)}
+else if(btn||r.ink>400)$('#msg').textContent=r.prec<.8?'Stay on the dotted letter. Press Clear and try again.':'Keep going, cover the whole letter.'}
+$('#cl').onclick=()=>{st=[];fin=0;x.clearRect(0,0,W,W);$('#pb').style.width=0;$('#msg').textContent='Trace the letter with your finger or mouse'};$('#ck').onclick=()=>check(true)}
+function days(){const t=today();let m='',x='';DAYS.forEach((d,i)=>{const mo=d.date.slice(3,10);if(mo!==m){if(m)x+='</div>';m=mo;x+=`<h3 class="wk">📅 ${({'12-2026':'డిసెంబర్ 2026','01-2027':'జనవరి 2027','02-2027':'ఫిబ్రవరి 2027','03-2027':'మార్చి 2027'})[mo]||mo}</h3><div class="dg">`}x+=`<a href="#day/${d.d}" class="${S.days[d.d]?'ok':''} ${i===t?'now':''}"><span>${d.em}</span>Day ${d.d}</a>`});
+app.innerHTML=`<div class="top"><b>75 రోజుల కార్యాచరణ</b></div><input class="srch" type="number" min="1" max="75" placeholder="Day సంఖ్య టైప్ చేయండి (1–75)" onchange="if(this.value>=1&&this.value<=75)location.hash='day/'+this.value">${x}</div>`}
+const SUB={en:['English','12.55–1.30 & 1.35–1.50 pm (50 min)','🔤'],ma:['Maths','1.50–2.10 & 2.20–2.45 pm (45 min)','🔢'],te:['తెలుగు','2.45–3.30 pm (45 min)','అ']},LV=['🌊 Stream','⛰️ Mountain','☁️ Sky'];
+const startG=i=>window._games[i][3]();
+function day(n,sub){n=Math.min(75,Math.max(1,+n||1));const d=DAYS[n-1];sub=SUB[sub]?sub:'en';const s=d[sub],gm=gamesFor(d,sub);window._games=gm;
+const ch=(s.chips||[]).map(c=>`<span class="chip" data-t="${esc(c[1])}" onclick="say(this.dataset.t)">${c[0]}</span>`).join('');
+app.innerHTML=`<div class="top"><a href="#days" aria-label="All days">⬅</a><b>Day ${d.d} ${d.em}<small style="display:block;font-size:13px;color:var(--gd)">${d.wd} · ${d.date}</small></b></div>
+<div class="tabs">${Object.keys(SUB).map(k=>`<a class="${k===sub?'on':''}" href="#day/${n}/${k}">${SUB[k][2]} ${SUB[k][0]}</a>`).join('')}</div>
+<p style="margin:0 0 6px;font-size:13px;color:var(--gd)">⏰ ${SUB[sub][1]}</p>
+<div class="card"><h4>📌 నేటి అంశాలు <button class="sp" data-t="${esc(s.note)}" onclick="say(this.dataset.t)" aria-label="Listen">🔊</button></h4><div>${s.note}</div><div class="chips" style="margin-top:8px">${ch}</div><small>👆 తాకితే వినిపిస్తుంది</small></div>
+<div class="card"><h4>🎮 ఆటలు &amp; కృత్యాలు</h4><div class="games">${gm.map((g,i)=>`<button class="gbtn" onclick="startG(${i})"><span class="e">${g[0]}</span><b>${g[1]}</b><br><small>${g[2]}</small></button>`).join('')}</div></div>
+${(s.plan||[]).map(r=>`<div class="card"><h4>${r[0]} <button class="sp" data-t="${esc(r[0]+'. '+r.slice(1).map((t,i)=>LV[i]+': '+t).join(' '))}" onclick="say(this.dataset.t)" aria-label="Listen">🔊</button></h4>${r.slice(1).map((t,i)=>`<p class="l${i}"><b>${r.length===4?LV[i]:''}</b> ${t}</p>`).join('')}</div>`).join('')}
+<div class="card"><h4>📄 కార్యాచరణ ప్రణాళిక (అధికారిక పేజీలు)</h4>${d.pages.map(p=>`<img class="pg" loading="lazy" src="assets/pages/${p}.jpg" alt="Page ${p}" onerror="this.style.display='none'">`).join('')}</div>
+<div class="row"><button class="btn${S.days[d.d]?' btn2':''}" id="fn">${S.days[d.d]?'✔ Day completed':'Mark day complete (+3 ⭐)'}</button></div><div class="row" style="margin-top:12px">${n>1?`<a class="btn2" href="#day/${n-1}/${sub}">⬅ Day ${n-1}</a>`:''}${n<75?`<a class="btn2" href="#day/${n+1}/${sub}">Day ${n+1} ➡</a>`:''}</div>`;
+$('#fn').onclick=()=>{if(!S.days[d.d]){S.days[d.d]=1;S.stars+=3;touch();save();say('Well done!','en-IN');day(n,sub)}}}
+/* ---- daily exercise (same set all day, new set each date) ---- */
+function mul(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function daily(){const k=dk(),r=mul([...k].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7)),sh=a=>a.map(v=>[r(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]),ri=(a,b)=>a+Math.floor(r()*(b-a+1));
+const tw=[...new Set(DAYS.flatMap(x=>x.te.words||[]).filter(w=>TE[w]))],fc=w=>[...w][0],AL2=sh(AL);
+const opt=(a,pool)=>sh([a,...sh([...new Set(pool)].filter(v=>v!==a)).slice(0,2)]);
+const mq=()=>{const add=r()<.5,x=ri(2,9),y=add?ri(1,10-x):ri(1,x-1),a=String(add?x+y:x-y);return{p:`${x} ${add?'+':'−'} ${y} = ?`,say:`${x} ${add?'plus':'minus'} ${y}`,a,o:opt(a,[a-1,+a+1,+a+2,a-2].filter(v=>v>=0).map(String)),l:'en-IN'}};
+const w=sh(tw)[0],qs=[
+{p:`Which letter does <b>${AL2[0][1]}</b> start with?<em>${AL2[0][2]}</em>`,say:'Which letter does '+AL2[0][1]+' start with?',a:AL2[0][0],o:opt(AL2[0][0],AL2.slice(1).map(v=>v[0])),l:'en-IN'},
+{p:'Listen. Which letter is it?',ls:AL2[1][0],say:AL2[1][0],a:AL2[1][0],o:opt(AL2[1][0],AL2.slice(2).map(v=>v[0])),l:'en-IN'},mq(),mq(),
+{p:`ఈ బొమ్మ ఏ అక్షరంతో మొదలవుతుంది?<em>${TE[w]}</em>`,say:w,a:fc(w),o:opt(fc(w),sh(tw).map(fc)),l:'te-IN'}];
+let q=0,sc=0,had=S.daily[k];
+function ask(){if(q>=5){const fresh=!S.daily[k];if(fresh){S.daily[k]={sc};S.stars+=sc;touch();save()}
+app.innerHTML=`<div class="card" style="text-align:center"><img src="assets/images/giri.png" alt="Giri" style="width:140px;min-height:0"><div class="q">Score ${sc}/5 ${sc>=4?'🎉':'👍'}</div><p>${fresh?'+'+sc+' ⭐ added':'Practice round, stars already earned today'}</p><a class="btn" href="#home">Home</a></div>`;say('Well done!','en-IN');return}
+const z=qs[q];app.innerHTML=`<div class="top"><b>Daily exercise ${q+1}/5</b>${had?'<span class="pill">Done today</span>':''}</div><div class="card"><div class="q">${z.p}${z.ls?'<br><button class="sp" id="ls" aria-label="Play">🔊</button>':''}</div><div class="opts">${z.o.map(o=>`<button data-l="${o}">${o}</button>`).join('')}</div></div>`;
+if(z.ls)spk($('#ls'),z.say,z.l);say(z.say,z.l);
+document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const ok=b.dataset.l===z.a;b.classList.add(ok?'ok':'no');if(ok)sc++;else document.querySelector(`.opts [data-l="${z.a}"]`).classList.add('ok');say(ok?'Correct!':'Try next one','en-IN');document.querySelectorAll('.opts button').forEach(x=>x.onclick=null);setTimeout(()=>{q++;ask()},1300)})}ask()}
+function rewards(){const lc=Object.keys(S.letters).length,dc=Object.keys(S.days).length,dd=Object.keys(S.daily).length;
+app.innerHTML=`<div class="top"><b>బహుమతులు ⭐</b></div><div style="text-align:center"><img src="assets/images/giri.png" alt="Giri" style="height:190px"></div><div class="grid2"><div class="card"><small>Stars</small><b>⭐ ${S.stars}</b></div><div class="card"><small>Learning streak</small><b>🔥 ${S.streak} days</b></div><div class="card"><small>Letters traced</small><b>${lc}/26</b><div class="bar"><i style="width:${lc/26*100}%"></i></div></div><div class="card"><small>Plan days done</small><b>${dc}/75</b><div class="bar"><i style="width:${dc/75*100}%"></i></div></div><div class="card"><small>Daily exercises done</small><b>${dd}</b></div></div>`}
+/* ---- router ---- */
+const R={home,letters,letter,days,day,daily,rewards};
+function route(){const[h,a,b]=(location.hash.slice(1)||'home').split('/');try{(R[h]||home)(a,b)}catch(e){console.error(e);home()}
+const m={letter:'letters',day:'days'}[h]||h;document.querySelectorAll('#nav a').forEach(x=>x.classList.toggle('on',x.dataset.k===m));hud();scrollTo(0,0)}
+addEventListener('hashchange',route);window.onpopstate=()=>{if($('#ov').style.display==='block')closeG()};route();
+const net=()=>$('#off').style.display=navigator.onLine?'none':'inline-block';addEventListener('online',net);addEventListener('offline',net);net();
+if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
